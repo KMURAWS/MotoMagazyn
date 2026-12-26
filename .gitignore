@@ -1,0 +1,8 @@
+build/
+out/
+.vs/
+*.db
+*.db-wal
+*.db-shm
+external/sqlite/sqlite3.c
+external/sqlite/sqlite3.h
