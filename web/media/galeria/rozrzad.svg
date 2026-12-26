@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Zestaw rozrządu</title>
+  <rect width="400" height="300" rx="20" fill="#eef2f7"/>
+  <!-- pasek rozrządu (prostokąt z zaokrągleniami jako obrys) -->
+  <rect x="70" y="40" width="260" height="220" rx="80" fill="none" stroke="#212529" stroke-width="12"/>
+  <!-- koła: dwa wałki rozrządu i wał korbowy -->
+  <circle cx="140" cy="100" r="50" fill="#adb5bd"/>
+  <circle cx="260" cy="100" r="50" fill="#adb5bd"/>
+  <circle cx="200" cy="215" r="35" fill="#adb5bd"/>
+  <circle cx="140" cy="100" r="15" fill="#495057"/>
+  <circle cx="260" cy="100" r="15" fill="#495057"/>
+  <circle cx="200" cy="215" r="12" fill="#495057"/>
+</svg>

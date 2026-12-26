@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Filtr oleju</title>
+  <rect width="400" height="300" rx="20" fill="#eef2f7"/>
+  <!-- korpus filtra -->
+  <rect x="140" y="60" width="120" height="170" rx="15" fill="#1c5bb8"/>
+  <rect x="140" y="85" width="120" height="10" fill="#164a96"/>
+  <rect x="140" y="195" width="120" height="10" fill="#164a96"/>
+  <!-- etykieta -->
+  <rect x="160" y="115" width="80" height="55" rx="6" fill="#ffffff"/>
+  <text x="200" y="150" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#1c5bb8">OIL</text>
+  <!-- podstawa z gwintem -->
+  <rect x="130" y="228" width="140" height="18" rx="5" fill="#adb5bd"/>
+</svg>

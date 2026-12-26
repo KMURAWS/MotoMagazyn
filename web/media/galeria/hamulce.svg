@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Tarcza hamulcowa z zaciskiem</title>
+  <rect width="400" height="300" rx="20" fill="#eef2f7"/>
+  <!-- tarcza -->
+  <circle cx="190" cy="150" r="110" fill="#adb5bd"/>
+  <circle cx="190" cy="150" r="95" fill="none" stroke="#868e96" stroke-width="3"/>
+  <!-- piasta i śruby -->
+  <circle cx="190" cy="150" r="45" fill="#868e96"/>
+  <circle cx="190" cy="150" r="15" fill="#343a40"/>
+  <circle cx="190" cy="122" r="6" fill="#343a40"/>
+  <circle cx="190" cy="178" r="6" fill="#343a40"/>
+  <circle cx="162" cy="150" r="6" fill="#343a40"/>
+  <circle cx="218" cy="150" r="6" fill="#343a40"/>
+  <!-- zacisk hamulcowy -->
+  <rect x="270" y="80" width="45" height="110" rx="12" fill="#c92a2a"/>
+</svg>

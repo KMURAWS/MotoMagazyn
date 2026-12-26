@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Akumulator 12 V</title>
+  <rect width="400" height="300" rx="20" fill="#eef2f7"/>
+  <!-- obudowa -->
+  <rect x="90" y="90" width="220" height="160" rx="12" fill="#343a40"/>
+  <rect x="80" y="80" width="240" height="25" rx="8" fill="#495057"/>
+  <!-- bieguny + i - -->
+  <rect x="115" y="55" width="30" height="25" fill="#c92a2a"/>
+  <rect x="255" y="55" width="30" height="25" fill="#212529"/>
+  <text x="130" y="48" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#c92a2a">+</text>
+  <text x="270" y="48" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#212529">−</text>
+  <!-- naklejka z błyskawicą -->
+  <rect x="120" y="135" width="160" height="80" rx="8" fill="#1c5bb8"/>
+  <polygon points="205,145 175,185 197,185 188,210 225,170 203,170" fill="#ffd43b"/>
+</svg>

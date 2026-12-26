@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Amortyzator ze sprężyną</title>
+  <rect width="400" height="300" rx="20" fill="#eef2f7"/>
+  <!-- górne mocowanie i tłoczysko -->
+  <rect x="140" y="35" width="120" height="14" rx="7" fill="#868e96"/>
+  <rect x="192" y="49" width="16" height="100" fill="#ced4da"/>
+  <!-- korpus amortyzatora -->
+  <rect x="175" y="145" width="50" height="115" rx="8" fill="#343a40"/>
+  <!-- sprężyna jako kilka elips -->
+  <ellipse cx="200" cy="75" rx="60" ry="10" fill="none" stroke="#e8590c" stroke-width="8"/>
+  <ellipse cx="200" cy="105" rx="60" ry="10" fill="none" stroke="#e8590c" stroke-width="8"/>
+  <ellipse cx="200" cy="135" rx="60" ry="10" fill="none" stroke="#e8590c" stroke-width="8"/>
+  <ellipse cx="200" cy="165" rx="60" ry="10" fill="none" stroke="#e8590c" stroke-width="8"/>
+  <ellipse cx="200" cy="195" rx="60" ry="10" fill="none" stroke="#e8590c" stroke-width="8"/>
+  <!-- dolne mocowanie -->
+  <rect x="140" y="255" width="120" height="14" rx="7" fill="#868e96"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Olej silnikowy 5W-30</title>
+  <rect width="400" height="300" rx="20" fill="#eef2f7"/>
+  <!-- korek i kanister -->
+  <rect x="165" y="35" width="40" height="25" rx="4" fill="#212529"/>
+  <rect x="120" y="60" width="160" height="200" rx="14" fill="#2b8a3e"/>
+  <!-- uchwyt -->
+  <rect x="235" y="75" width="30" height="45" rx="8" fill="#eef2f7"/>
+  <!-- etykieta -->
+  <rect x="140" y="140" width="120" height="90" rx="8" fill="#ffffff"/>
+  <text x="200" y="185" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#212529">5W-30</text>
+  <text x="200" y="210" text-anchor="middle" font-family="Arial" font-size="14" fill="#495057">5 LITRÓW</text>
+</svg>

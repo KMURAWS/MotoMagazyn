@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Świeca zapłonowa</title>
+  <rect width="400" height="300" rx="20" fill="#eef2f7"/>
+  <!-- końcówka -->
+  <rect x="190" y="30" width="20" height="25" fill="#868e96"/>
+  <!-- izolator ceramiczny -->
+  <rect x="175" y="55" width="50" height="95" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="2"/>
+  <!-- sześciokąt pod klucz -->
+  <rect x="165" y="150" width="70" height="30" fill="#adb5bd"/>
+  <!-- gwint -->
+  <rect x="180" y="180" width="40" height="55" fill="#ced4da"/>
+  <line x1="180" y1="192" x2="220" y2="192" stroke="#868e96" stroke-width="2"/>
+  <line x1="180" y1="204" x2="220" y2="204" stroke="#868e96" stroke-width="2"/>
+  <line x1="180" y1="216" x2="220" y2="216" stroke="#868e96" stroke-width="2"/>
+  <!-- elektroda i iskra -->
+  <rect x="197" y="235" width="6" height="15" fill="#868e96"/>
+  <line x1="200" y1="255" x2="190" y2="275" stroke="#f08c00" stroke-width="4"/>
+  <line x1="200" y1="255" x2="210" y2="275" stroke="#f08c00" stroke-width="4"/>
+</svg>

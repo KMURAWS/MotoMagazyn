@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Żarówka H7</title>
+  <rect width="400" height="300" rx="20" fill="#eef2f7"/>
+  <!-- poświata -->
+  <circle cx="200" cy="110" r="95" fill="#fff3bf"/>
+  <!-- bańka szklana -->
+  <rect x="165" y="40" width="70" height="130" rx="35" fill="#ffffff" stroke="#adb5bd" stroke-width="3"/>
+  <!-- żarnik -->
+  <line x1="185" y1="110" x2="215" y2="110" stroke="#f08c00" stroke-width="5"/>
+  <line x1="185" y1="110" x2="185" y2="170" stroke="#868e96" stroke-width="3"/>
+  <line x1="215" y1="110" x2="215" y2="170" stroke="#868e96" stroke-width="3"/>
+  <!-- trzonek i kołnierz -->
+  <rect x="160" y="170" width="80" height="20" fill="#adb5bd"/>
+  <rect x="175" y="190" width="50" height="50" rx="5" fill="#343a40"/>
+  <rect x="130" y="185" width="140" height="10" rx="5" fill="#495057"/>
+  <!-- styki -->
+  <rect x="185" y="240" width="8" height="25" fill="#868e96"/>
+  <rect x="207" y="240" width="8" height="25" fill="#868e96"/>
+</svg>
