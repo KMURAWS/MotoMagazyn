@@ -1,0 +1,17 @@
+{
+  "title": "Pierwsze rejestracje nowych samochodów osobowych w Polsce w 2025 roku (styczeń–grudzień)",
+  "source": "Polski Związek Przemysłu Motoryzacyjnego (PZPM) na podstawie danych Centralnej Ewidencji Pojazdów (CEP) – informacja prasowa „Rejestracje nowych samochodów osobowych 2025”, styczeń 2026",
+  "url": "https://www.pzpm.org.pl/pl/content/download/21325/259248/file/PZPM_CEP_Info_SOiSD_12_2025.pdf",
+  "retrieved": "2026-11-20",
+  "license": "Dane statystyczne udostępnione publicznie w komunikacie prasowym PZPM; wykorzystane w celach edukacyjnych z podaniem źródła.",
+  "unit": "szt.",
+  "total": 597435,
+  "totalPreviousYear": 551567,
+  "brands": [
+    { "brand": "Toyota", "units": 92128, "changePct": -11.3 },
+    { "brand": "Skoda", "units": 65513, "changePct": 8.9 },
+    { "brand": "Volkswagen", "units": 42932, "changePct": 11.8 },
+    { "brand": "BMW", "units": 31306, "changePct": 15.4 },
+    { "brand": "Kia", "units": 30743, "changePct": -7.8 }
+  ]
+}
