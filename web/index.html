@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; media-src 'self'">
+    <meta name="description" content="MotoMagazyn – zarządzanie asortymentem sklepu motoryzacyjnego z wyszukiwaniem części po numerze VIN, analizą sprzedaży i mapą magazynu.">
+    <meta name="theme-color" content="#1c212b">
+    <title>MotoMagazyn – asortyment sklepu motoryzacyjnego i wyszukiwanie części po VIN</title>
+    <link rel="icon" href="svg/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animacje.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+
+<!-- Symbol logo (używany wielokrotnie przez <use>) -->
+<svg class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="logo-gear" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#c2410c"/>
+        <g class="logo-gear" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+            <circle cx="32" cy="32" r="13"/>
+            <path d="M32 11v6M32 47v6M11 32h6M47 32h6M17 17l4 4M43 43l4 4M17 47l4-4M43 21l4-4"/>
+        </g>
+        <circle cx="32" cy="32" r="4" fill="#fff"/>
+    </symbol>
+</svg>
+
+<!-- ============================ EKRAN LOGOWANIA ============================ -->
+<div id="login-view" class="login-view hidden">
+    <main class="login-main">
+        <form id="login-form" class="login-card" aria-labelledby="login-title">
+            <div class="brand brand-login">
+                <svg class="brand-logo" aria-hidden="true"><use href="#logo-gear"/></svg>
+                <div>
+                    <h1 id="login-title" class="brand-name">MotoMagazyn</h1>
+                    <p class="brand-sub">System sklepu motoryzacyjnego</p>
+                </div>
+            </div>
+            <div id="demo-note" class="demo-note hidden">
+                Wersja demonstracyjna działa w całości w przeglądarce – dane zapisywane są lokalnie.
+            </div>
+            <label>Login
+                <input name="login" required autocomplete="username">
+            </label>
+            <label>Hasło
+                <input name="password" type="password" required autocomplete="current-password">
+            </label>
+            <div id="login-error" class="form-error hidden" role="alert"></div>
+            <button type="submit" class="btn btn-primary btn-block">Zaloguj się</button>
+            <div class="demo-logins">
+                <span>Konta demonstracyjne:</span>
+                <button type="button" class="chip" data-login="admin" data-password="admin123">admin / admin123</button>
+                <button type="button" class="chip" data-login="pracownik" data-password="pracownik123">pracownik / pracownik123</button>
+            </div>
+        </form>
+    </main>
+</div>
+
+<!-- ============================ APLIKACJA ============================ -->
+<div id="app-view" class="app hidden">
+    <header class="sidebar">
+        <div class="brand">
+            <svg class="brand-logo" aria-hidden="true"><use href="#logo-gear"/></svg>
+            <span class="brand-name">MotoMagazyn</span>
+        </div>
+        <nav id="nav" aria-label="Menu główne">
+            <ul>
+                <li><a href="#pulpit" data-view="dashboard" class="nav-item">Pulpit</a></li>
+                <li><a href="#asortyment" data-view="products" class="nav-item">Asortyment</a></li>
+                <li><a href="#vin" data-view="vin" class="nav-item">Wyszukiwanie po VIN</a></li>
+                <li><a href="#magazyn" data-view="warehouse" class="nav-item">Mapa magazynu</a></li>
+                <li><a href="#analizy" data-view="analytics" class="nav-item">Analizy i wykresy</a></li>
+                <li><a href="#katalog" data-view="gallery" class="nav-item">Katalog części</a></li>
+                <li><a href="#ruchy" data-view="stock" class="nav-item">Ruchy magazynowe</a></li>
+                <li class="admin-only"><a href="#slowniki" data-view="dictionaries" class="nav-item">Słowniki i pojazdy</a></li>
+                <li class="admin-only"><a href="#uzytkownicy" data-view="users" class="nav-item">Użytkownicy</a></li>
+                <li><a href="#konto" data-view="account" class="nav-item">Moje konto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+        <div class="topbar">
+            <h1 id="view-title">Pulpit</h1>
+            <div class="user-box">
+                <button type="button" id="motion-btn" class="btn btn-light btn-small" aria-pressed="false">Wstrzymaj animacje</button>
+                <span id="user-name"></span>
+                <span id="user-role" class="badge"></span>
+                <button type="button" id="logout-btn" class="btn btn-light btn-small">Wyloguj</button>
+            </div>
+        </div>
+        <div id="demo-banner" class="demo-banner hidden" role="note">
+            <span><b>Tryb demonstracyjny</b> – aplikacja działa bez serwera, zmiany zapisywane są w tej przeglądarce.</span>
+            <button type="button" id="demo-reset" class="btn btn-light btn-small">Przywróć dane początkowe</button>
+        </div>
+
+        <!-- Pulpit -->
+        <section id="view-dashboard" class="view" aria-labelledby="view-title">
+            <div id="stats" class="stats"></div>
+            <div class="grid-2 gap-bottom">
+                <section class="card" aria-labelledby="car-title">
+                    <h2 id="car-title">Wybierz obszar pojazdu</h2>
+                    <p class="hint">Wskaż punkt na schemacie lub wybierz kategorię z listy, aby przejść do części.</p>
+                    <div class="car-wrap">
+                        <svg id="car-svg" class="car-svg" viewBox="0 0 720 300" role="img" aria-labelledby="car-svg-title">
+                            <title id="car-svg-title">Schemat samochodu z zaznaczonymi obszarami części</title>
+                            <!-- schemat zbudowany z prostych kształtów: nadwozie, kabina, szyby, koła, światła -->
+                            <line x1="30" y1="285" x2="690" y2="285" stroke="#c9ced6" stroke-width="3"/>
+                            <rect class="car-body" x="60" y="150" width="600" height="90" rx="20" fill="#dfe4ec" stroke="#495057" stroke-width="4"/>
+                            <polygon points="200,150 260,80 460,80 540,150" fill="#dfe4ec" stroke="#495057" stroke-width="4"/>
+                            <polygon points="222,146 268,90 355,90 355,146" fill="#b7d4f2"/>
+                            <polygon points="370,146 370,90 452,90 512,146" fill="#b7d4f2"/>
+                            <rect x="520" y="156" width="135" height="70" rx="8" fill="none" stroke="#8a94a3" stroke-width="2" stroke-dasharray="6 5"/>
+                            <circle class="car-light" cx="652" cy="175" r="9" fill="#ffd43b" stroke="#495057" stroke-width="2"/>
+                            <polygon class="car-beam" points="660,168 715,150 715,200 660,182" fill="#ffe066" opacity=".55"/>
+                            <rect x="54" y="165" width="14" height="16" fill="#c92a2a"/>
+                            <g transform="translate(180 240)">
+                                <g class="wheel-spin">
+                                    <circle r="42" fill="#262b35"/>
+                                    <circle r="22" fill="#adb5bd"/>
+                                    <line x1="-22" y1="0" x2="22" y2="0" stroke="#6c757d" stroke-width="4"/>
+                                    <line x1="0" y1="-22" x2="0" y2="22" stroke="#6c757d" stroke-width="4"/>
+                                </g>
+                            </g>
+                            <g transform="translate(540 240)">
+                                <g class="wheel-spin">
+                                    <circle r="42" fill="#262b35"/>
+                                    <circle r="22" fill="#adb5bd"/>
+                                    <line x1="-22" y1="0" x2="22" y2="0" stroke="#6c757d" stroke-width="4"/>
+                                    <line x1="0" y1="-22" x2="0" y2="22" stroke="#6c757d" stroke-width="4"/>
+                                </g>
+                            </g>
+                            <g id="car-hotspots"></g>
+                        </svg>
+                    </div>
+                    <ol id="car-legend" class="car-legend"></ol>
+                </section>
+                <section class="card" aria-labelledby="low-title">
+                    <h2 id="low-title">Do zamówienia – niski stan</h2>
+                    <div id="low-stock"></div>
+                </section>
+            </div>
+            <section class="card" aria-labelledby="recent-title">
+                <h2 id="recent-title">Ostatnie ruchy magazynowe</h2>
+                <div id="recent-movements"></div>
+            </section>
+        </section>
+
+        <!-- Asortyment -->
+        <section id="view-products" class="view hidden" aria-labelledby="view-title">
+            <form id="product-filters" class="card filters" role="search" aria-label="Filtry asortymentu">
+                <input name="q" type="search" placeholder="Szukaj: nazwa, numer katalogowy, producent…" class="grow" aria-label="Szukaj produktu">
+                <select name="categoryId" data-dict="categories" data-empty="Wszystkie kategorie" aria-label="Kategoria"></select>
+                <select name="manufacturerId" data-dict="manufacturers" data-empty="Wszyscy producenci" aria-label="Producent"></select>
+                <select name="vehicleId" data-dict="vehicles" data-empty="Dowolny pojazd" aria-label="Pojazd"></select>
+                <input name="priceMin" type="number" min="0" step="0.01" placeholder="Cena od" class="narrow" aria-label="Cena od">
+                <input name="priceMax" type="number" min="0" step="0.01" placeholder="Cena do" class="narrow" aria-label="Cena do">
+                <select name="sort" aria-label="Sortowanie">
+                    <option value="name">Nazwa A–Z</option>
+                    <option value="name_desc">Nazwa Z–A</option>
+                    <option value="price">Cena rosnąco</option>
+                    <option value="price_desc">Cena malejąco</option>
+                    <option value="quantity">Stan rosnąco</option>
+                    <option value="quantity_desc">Stan malejąco</option>
+                    <option value="catalog">Numer katalogowy</option>
+                    <option value="newest">Najnowsze</option>
+                </select>
+                <label class="check"><input type="checkbox" name="inStock" value="1"> tylko dostępne</label>
+                <label class="check"><input type="checkbox" name="lowStock" value="1"> niski stan</label>
+                <button type="reset" class="btn btn-light">Wyczyść</button>
+                <button type="button" id="add-product-btn" class="btn btn-primary admin-only">+ Dodaj produkt</button>
+            </form>
+            <section class="card" aria-label="Lista produktów">
+                <div id="products-table" aria-live="polite"></div>
+                <div id="products-pager" class="pager"></div>
+            </section>
+        </section>
+
+        <!-- Wyszukiwanie po VIN -->
+        <section id="view-vin" class="view hidden" aria-labelledby="view-title">
+            <form id="vin-form" class="card vin-search">
+                <label for="vin-input" class="vin-label">Numer VIN pojazdu (17 znaków)</label>
+                <div class="vin-row">
+                    <input id="vin-input" name="vin" maxlength="25" placeholder="np. WVWZZZAUZFW123456"
+                           autocomplete="off" spellcheck="false" aria-describedby="vin-counter">
+                    <button type="submit" class="btn btn-primary">Wyszukaj części</button>
+                </div>
+                <div id="vin-counter" class="hint" aria-live="polite">0 / 17 znaków</div>
+                <div class="vin-svg-wrap"><svg id="vin-svg" class="vin-svg" viewBox="0 0 760 150" role="img" aria-labelledby="vin-svg-title">
+                    <title id="vin-svg-title">Infografika: budowa numeru VIN – sekcje WMI, VDS i VIS</title>
+                </svg></div>
+                <div class="samples">Przykładowe numery:
+                    <button type="button" class="chip" data-vin="WVWZZZAUZFW123456">VW Golf VII</button>
+                    <button type="button" class="chip" data-vin="TMBAG75EXG0123456">Skoda Octavia III</button>
+                    <button type="button" class="chip" data-vin="WBA8E9C54GK123456">BMW 320d F30</button>
+                    <button type="button" class="chip" data-vin="WF0KXXGCBCA123456">Ford Focus III</button>
+                    <button type="button" class="chip" data-vin="ZFA31200003123456">Fiat Panda III</button>
+                    <button type="button" class="chip" data-vin="YV1MZ84E7J2123456">Volvo (brak w bazie)</button>
+                </div>
+            </form>
+            <div id="vin-result" aria-live="polite"></div>
+
+            <section class="card" aria-labelledby="video-title">
+                <h2 id="video-title">Poradnik: gdzie znaleźć numer VIN i jak go odczytać</h2>
+                <div class="player-layout">
+                    <div id="player" class="player" tabindex="0" aria-label="Odtwarzacz filmu. Skróty: spacja – odtwarzaj lub wstrzymaj, strzałki – przewiń, C – napisy, F – pełny ekran.">
+                        <div class="vp-screen">
+                            <video id="vin-video" preload="metadata" playsinline poster="media/img/film-poster.webp" width="1280" height="720">
+                                <source src="media/film-vin.mp4" type="video/mp4">
+                                <track kind="captions" src="media/napisy-pl.vtt" srclang="pl" label="Polski" default>
+                                <track kind="chapters" src="media/rozdzialy-pl.vtt" srclang="pl" label="Rozdziały">
+                                Twoja przeglądarka nie obsługuje odtwarzania wideo.
+                            </video>
+                            <div class="vp-caption" aria-hidden="true"></div>
+                            <span class="vp-big-play" aria-hidden="true"></span>
+                        </div>
+                        <div class="vp-controls">
+                            <button type="button" class="vp-btn vp-play" aria-label="Odtwórz film"><span class="vp-icon" aria-hidden="true"></span></button>
+                            <input type="range" class="vp-progress" min="0" max="1000" value="0" step="1" aria-label="Pozycja odtwarzania">
+                            <span class="vp-time" aria-hidden="true">0:00 / 0:00</span>
+                            <button type="button" class="vp-btn vp-cc" aria-pressed="true" aria-label="Napisy">CC</button>
+                            <select class="vp-speed" aria-label="Prędkość odtwarzania">
+                                <option value="0.75">0,75×</option>
+                                <option value="1" selected>1×</option>
+                                <option value="1.25">1,25×</option>
+                                <option value="1.5">1,5×</option>
+                            </select>
+                            <button type="button" class="vp-btn vp-fullscreen" aria-label="Pełny ekran">⛶</button>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Rozdziały</h3>
+                        <ol class="vp-chapters"></ol>
+                        <p class="hint">Podczas odtwarzania infografika VIN powyżej podświetla omawianą sekcję numeru. Film nie zawiera ścieżki dźwiękowej – treść przekazują napisy.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Mapa magazynu (Canvas) -->
+        <section id="view-warehouse" class="view hidden" aria-labelledby="view-title">
+            <section class="card">
+                <div class="warehouse-head">
+                    <p class="hint">Widok z góry na regały. Wypełnienie komórki pokazuje zapas względem stanu minimalnego. Kliknij półkę lub użyj strzałek, aby wybrać produkt; Enter lub dwuklik otwiera kartę produktu.</p>
+                    <div class="segmented" role="radiogroup" aria-label="Filtr stanów">
+                        <label><input type="radio" name="wh-filter" value="all" checked> Wszystkie</label>
+                        <label><input type="radio" name="wh-filter" value="attention"> Wymagające uwagi</label>
+                        <label><input type="radio" name="wh-filter" value="out"> Brak</label>
+                    </div>
+                </div>
+                <div class="warehouse-layout">
+                    <div class="canvas-wrap">
+                        <canvas id="warehouse-canvas" tabindex="0" role="img" aria-label="Mapa magazynu: regały z produktami. Użyj strzałek, aby przechodzić między półkami."></canvas>
+                    </div>
+                    <aside class="warehouse-panel" aria-live="polite">
+                        <ul class="legend-list">
+                            <li><i class="dot dot-ok"></i> stan dobry</li>
+                            <li><i class="dot dot-low"></i> niski stan</li>
+                            <li><i class="dot dot-out"></i> brak (pulsuje)</li>
+                        </ul>
+                        <div id="warehouse-info"><p class="hint">Wybierz półkę na mapie.</p></div>
+                    </aside>
+                </div>
+            </section>
+        </section>
+
+        <!-- Analizy i wykresy -->
+        <section id="view-analytics" class="view hidden" aria-labelledby="view-title">
+            <section class="card" aria-labelledby="ch1-title">
+                <div class="chart-head">
+                    <h2 id="ch1-title">Struktura magazynu według kategorii</h2>
+                    <div class="segmented" role="radiogroup" aria-label="Miara wykresu">
+                        <label><input type="radio" name="cat-metric" value="value" checked> Wartość</label>
+                        <label><input type="radio" name="cat-metric" value="units"> Sztuki</label>
+                        <label><input type="radio" name="cat-metric" value="items"> Pozycje</label>
+                    </div>
+                </div>
+                <div id="chart-categories" class="chart-box"></div>
+                <p class="source">Źródło: baza danych sklepu (API <code>/api/analytics</code>, w wersji demonstracyjnej plik <code>data/sklep.json</code>). Kliknij słupek, aby zobaczyć produkty.</p>
+                <div id="chart-categories-table"></div>
+            </section>
+            <section class="card" aria-labelledby="ch2-title">
+                <div class="chart-head">
+                    <h2 id="ch2-title">Sprzedaż i dostawy w czasie</h2>
+                    <div class="chart-controls">
+                        <select id="sales-category" data-dict="categories" data-empty="Wszystkie kategorie" aria-label="Kategoria"></select>
+                        <div class="segmented" role="radiogroup" aria-label="Zakres czasu">
+                            <label><input type="radio" name="sales-range" value="3"> 3 mies.</label>
+                            <label><input type="radio" name="sales-range" value="6"> 6 mies.</label>
+                            <label><input type="radio" name="sales-range" value="12" checked> 12 mies.</label>
+                        </div>
+                        <div class="segmented" role="radiogroup" aria-label="Miara">
+                            <label><input type="radio" name="sales-series" value="units" checked> Sztuki</label>
+                            <label><input type="radio" name="sales-series" value="revenue"> Przychód</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="legend"><span><i class="key key-a"></i>sprzedaż</span><span id="legend-b"><i class="key key-b"></i>dostawy</span></div>
+                <div id="chart-sales" class="chart-box"></div>
+                <p class="source">Źródło: historia ruchów magazynowych sklepu (tabela <code>stock_movements</code>), dane miesięczne. Zmień kategorię, aby zobaczyć sezonowość, np. akumulatorów zimą.</p>
+                <div id="chart-sales-table"></div>
+            </section>
+            <section class="card" aria-labelledby="ch3-title">
+                <div class="chart-head">
+                    <h2 id="ch3-title">Rynek: rejestracje nowych samochodów osobowych w Polsce (2025)</h2>
+                    <div class="segmented" role="radiogroup" aria-label="Miara">
+                        <label><input type="radio" name="market-mode" value="units" checked> Liczba rejestracji</label>
+                        <label><input type="radio" name="market-mode" value="change"> Zmiana r/r</label>
+                    </div>
+                </div>
+                <div class="legend"><span><i class="key key-a"></i>marka obecna w bazie pojazdów sklepu</span><span><i class="key key-c"></i>brak w ofercie</span></div>
+                <div id="chart-market" class="chart-box"></div>
+                <p id="market-insight" class="insight"></p>
+                <p id="market-source" class="source"></p>
+                <div id="chart-market-table"></div>
+            </section>
+        </section>
+
+        <!-- Katalog części (galeria) -->
+        <section id="view-gallery" class="view hidden" aria-labelledby="view-title">
+            <section class="card">
+                <p class="hint">Ilustracje kategorii części. Kliknij miniaturę, aby powiększyć; w podglądzie użyj strzałek, przesunięcia palcem lub przycisków.</p>
+                <ul id="gallery-grid" class="gallery-grid"></ul>
+            </section>
+        </section>
+
+        <!-- Ruchy magazynowe -->
+        <section id="view-stock" class="view hidden" aria-labelledby="view-title">
+            <section class="card">
+                <p class="hint">Przyjęcia i wydania towaru rejestruje się w karcie produktu (kliknij produkt na liście asortymentu).</p>
+                <div id="movements-table"></div>
+            </section>
+        </section>
+
+        <section id="view-dictionaries" class="view hidden" aria-labelledby="view-title"></section>
+        <section id="view-users" class="view hidden" aria-labelledby="view-title"></section>
+
+        <!-- Moje konto -->
+        <section id="view-account" class="view hidden" aria-labelledby="view-title">
+            <section class="card narrow-card">
+                <h2>Zmiana hasła</h2>
+                <form id="password-form" class="form-grid one-col">
+                    <label>Obecne hasło <input type="password" name="currentPassword" required autocomplete="current-password"></label>
+                    <label>Nowe hasło <input type="password" name="newPassword" required minlength="8" autocomplete="new-password"></label>
+                    <label>Powtórz nowe hasło <input type="password" name="repeatPassword" required minlength="8" autocomplete="new-password"></label>
+                    <p class="hint">Minimum 8 znaków, co najmniej jedna litera i jedna cyfra.</p>
+                    <button type="submit" class="btn btn-primary">Zmień hasło</button>
+                </form>
+            </section>
+        </section>
+    </main>
+</div>
+
+<!-- Okno modalne -->
+<div id="modal" class="modal hidden">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+            <h2 id="modal-title"></h2>
+            <button type="button" class="modal-close" aria-label="Zamknij okno">×</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+    </div>
+</div>
+
+<!-- Potwierdzenie operacji -->
+<div id="confirm" class="modal hidden">
+    <div class="modal-box confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-text">
+        <p id="confirm-text"></p>
+        <div class="actions">
+            <button type="button" id="confirm-no" class="btn btn-light">Anuluj</button>
+            <button type="button" id="confirm-yes" class="btn btn-danger">Tak, usuń</button>
+        </div>
+    </div>
+</div>
+
+<!-- Podgląd galerii (lightbox) -->
+<div id="lightbox" class="lightbox hidden">
+    <div class="lb-box" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <div class="lb-stage">
+            <img class="lb-img" src="media/galeria/filtry.svg" alt="" width="480" height="360" draggable="false">
+        </div>
+        <div class="lb-info">
+            <div class="lb-counter" aria-live="polite"></div>
+            <h2 id="lb-title" class="lb-title"></h2>
+            <p class="lb-desc"></p>
+            <div class="lb-actions">
+                <button type="button" class="btn btn-light lb-prev" aria-label="Poprzednia ilustracja">‹ Poprzednia</button>
+                <button type="button" class="btn btn-light lb-next" aria-label="Następna ilustracja">Następna ›</button>
+                <button type="button" class="btn btn-primary lb-products">Pokaż produkty</button>
+            </div>
+        </div>
+        <button type="button" class="lb-close" aria-label="Zamknij podgląd">×</button>
+    </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
