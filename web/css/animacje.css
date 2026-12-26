@@ -1,0 +1,99 @@
+/* animacje.css - animacje interfejsu (W1)
+   Zastosowane mechanizmy:
+   1) transition  - przyciski, menu, kafelki, karty galerii, podświetlenia wykresów
+   2) transform 2D/3D - przechylenie kafelków w 3D (perspective + rotateX/Y), skalowanie miniatur,
+      obrót kół i logo, przesuwanie komunikatów
+   3) @keyframes  - wejście widoków, rysowanie konturu auta, pulsowanie punktów, toast, napisy filmu,
+      otwieranie podglądu galerii, wariant awaryjny przejść w galerii
+   Animujemy wyłącznie transform i opacity (bez left/top/width) - obsługiwane przez kompozytor GPU,
+   nie powodują ponownego układu strony (reflow) i są płynne.
+   Dostępność: prefers-reduced-motion wyłącza animacje; animacje dłuższe niż 5 s (nieskończone)
+   można wstrzymać przyciskiem „Wstrzymaj animacje” (klasa .anim-paused na <html>). */
+
+/* ---------- 1. przejścia (transition) ---------- */
+.btn, .chip, .nav-item, .icon-btn, .vp-btn, .car-legend button, .vp-chapter, .link-btn {
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .12s ease, box-shadow .18s ease;
+}
+.btn:active, .chip:active, .vp-btn:active { transform: scale(.96); }
+.nav-item { transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+.nav-item:hover { transform: translateX(3px); }
+.chart .bar rect, .hotspot circle.dot, .segmented label { transition: fill .2s ease, background-color .2s ease, color .2s ease; }
+.vp-big-play { transition: opacity .3s ease, transform .3s ease; }
+.thumb { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.thumb img { transition: transform .4s ease; }
+.thumb:hover, .thumb:focus-visible { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(16, 24, 40, .15); border-color: var(--accent); }
+.thumb:hover img, .thumb:focus-visible img { transform: scale(1.06); }
+
+/* ---------- 2. transformacje 3D: kafelki statystyk ---------- */
+.stats { perspective: 900px; }
+.stat {
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease;
+    transform-style: preserve-3d;
+}
+.stat:hover { transform: rotateX(8deg) rotateY(-8deg) translateZ(12px); box-shadow: 0 16px 30px rgba(16, 24, 40, .16); }
+.stat:nth-child(even):hover { transform: rotateX(8deg) rotateY(8deg) translateZ(12px); }
+
+/* logo: zębatka obraca się po najechaniu myszą */
+.logo-gear { transform-box: fill-box; transform-origin: center; transition: transform .6s ease; }
+.brand:hover .logo-gear { transform: rotate(90deg); }
+
+/* ---------- 3. animacje @keyframes ---------- */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes view-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes beam { 0%, 100% { opacity: .35; } 50% { opacity: .75; } }
+@keyframes caption-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes slide-from-right { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+@keyframes slide-from-left { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes slide-to-left { to { opacity: 0; transform: translateX(-60px); } }
+@keyframes highlight { 0% { fill: #fff; } 40% { fill: #ffe1cc; } 100% { fill: #fff; } }
+
+.view:not(.hidden) { animation: view-in .35s ease both; }
+.modal:not(.hidden) { animation: fade-in .2s ease both; }
+.modal:not(.hidden) .modal-box { animation: pop-in .25s cubic-bezier(.2, .8, .2, 1) both; }
+.toast:not(.hidden) { animation: toast-in .3s cubic-bezier(.2, .8, .2, 1) both; }
+.vp-caption-text { animation: caption-in .3s ease both; }
+
+/* schemat samochodu: rysowanie konturu, obracające się koła, pulsujące punkty, światła */
+.car-body { stroke-dasharray: 1400; animation: draw 1.8s ease-out both; }
+.wheel-spin { animation: spin 6s linear infinite; }
+.car-beam { animation: beam 2.4s ease-in-out infinite; }
+.hotspot .ring { fill: none; stroke: var(--accent); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: pulse-ring 2.2s ease-out infinite; }
+.hotspot:hover .dot, .hotspot.active .dot { transform: scale(1.25); }
+.hotspot .dot { transform-box: fill-box; transform-origin: center; transition: transform .2s ease, fill .2s ease; }
+
+/* infografika VIN: segment podświetlony w zsynchronizowanym rozdziale filmu */
+.vin-svg .seg { transition: opacity .3s ease; }
+.vin-svg.has-focus .seg { opacity: .35; }
+.vin-svg.has-focus .seg.focus { opacity: 1; }
+.vin-svg .seg.focus .box rect { animation: highlight 1.2s ease 2; }
+.vin-svg .box text { transition: transform .2s ease; transform-box: fill-box; transform-origin: center; }
+.vin-svg .box.typed text { animation: pop-in .25s ease both; }
+
+/* podgląd galerii */
+.lightbox:not(.hidden) { animation: fade-in .25s ease both; }
+.lightbox.lb-opening .lb-box { animation: pop-in .35s cubic-bezier(.2, .8, .2, 1) both; }
+.lb-stage.slide-next .lb-img { animation: slide-from-right .35s ease both; }
+.lb-stage.slide-prev .lb-img { animation: slide-from-left .35s ease both; }
+/* View Transitions API: stary obraz wyjeżdża w lewo, nowy wjeżdża z prawej */
+::view-transition-old(lb-image) { animation: slide-to-left .3s ease both; }
+::view-transition-new(lb-image) { animation: slide-from-right .3s ease both; }
+
+/* ---------- wstrzymanie animacji przyciskiem (dla animacji > 5 s) ---------- */
+html.anim-paused *, html.anim-paused *::before, html.anim-paused *::after { animation-play-state: paused !important; }
+
+/* ---------- preferencja systemowa: ograniczenie ruchu ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .stat:hover, .stat:nth-child(even):hover, .thumb:hover, .nav-item:hover { transform: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
