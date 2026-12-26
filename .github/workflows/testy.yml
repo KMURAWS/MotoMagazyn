@@ -1,0 +1,23 @@
+# Automatyczne testy: kompilacja serwera C++ i testy jednostkowe/integracyjne + testy JavaScript.
+name: Testy
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Biblioteka SQLite
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+      - name: Kompilacja (CMake)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j
+      - name: Testy C++
+        run: ./build/bin/Testy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testy JavaScript
+        run: node --test tests/js/vin.test.mjs
